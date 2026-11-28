@@ -16,7 +16,7 @@ go get github.com/iv-one/x
 | `cache` | generic in-memory caches and a registry that invalidates them together |
 | `clock` | a process clock that can run ahead, for testing expiry |
 | `cryptox` | random keys and passwords |
-| `entity` | the `Entity` / `ID` interfaces and the storage `Scheme` that `protoc-gen-go-entity` generates; `options.proto` annotates messages with their storage options |
+| `entity` | the `Entity` / `ID` interfaces and the storage `Scheme` that `protoc-gen-go-entity` generates; `options.proto` annotates messages with their storage options, and fields with their indexes |
 | `entity/ids` | the key types an entity's `id` field takes (`ID`, `UUID`, `TenantID`, `SID`, `EmailID`, `TokenID`, `Rel`, `NilID`), proto messages that implement `entity.ID` |
 | `errorsx`, `errorsx/raise` | HTTP-shaped errors; errors wrapped with their call site |
 | `imagefetch`, `imagex` | fetching and canonicalizing images |
