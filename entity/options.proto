@@ -1,5 +1,6 @@
-// Options that describe how an entity is stored. protoc-gen-go-entity reads
-// them and generates the entity's Scheme entry.
+// Options that describe how an entity is stored: namespace, tenant and
+// sensitive on the message, index on a field, retired on the file.
+// protoc-gen-go-entity reads them and generates the entity's Scheme entry.
 syntax = "proto3";
 
 package x.entity;
@@ -16,6 +17,36 @@ extend google.protobuf.MessageOptions {
   bool tenant = 50101;
   // sensitive encrypts the entity at rest.
   bool sensitive = 50102;
+}
+
+extend google.protobuf.FieldOptions {
+  // index keeps one extra key per record, ordered by the field's value.
+  Index index = 50100;
+}
+
+// Index is a secondary index on one field of an entity.
+message Index {
+  // Fold is how a string value is changed before it is stored in a key.
+  enum Fold {
+    // FOLD_UNSPECIFIED stores the value as it is.
+    FOLD_UNSPECIFIED = 0;
+    // FOLD_LOWER stores the value in lower case.
+    FOLD_LOWER = 1;
+  }
+
+  // name names the index within its entity.
+  string name = 1;
+  // namespace prefixes every key of the index, in place of the entity's. It
+  // shares the number space of entity namespaces, with the same rules.
+  uint32 namespace = 2;
+  // path is the dotted path to the scalar a key holds, inside a message
+  // field. Empty for a scalar field.
+  string path = 3;
+  // fold applies to a string value only.
+  Fold fold = 4;
+  // unique keeps one key per value, which holds the record's id: a second
+  // record with the same value is refused.
+  bool unique = 5;
 }
 
 extend google.protobuf.FileOptions {
