@@ -8,6 +8,9 @@ type Meta struct {
 	Tenant bool
 	// Sensitive encrypts the type at rest.
 	Sensitive bool
+	// Indexes are the type's secondary indexes, from its fields'
+	// (x.entity.index) options; nil when it has none.
+	Indexes []IndexSpec
 }
 
 // Scheme maps each entity type to its Meta. protoc-gen-go-entity generates one
@@ -22,3 +25,9 @@ func (s Scheme) IsTenantBase(kind EntityType) bool { return s[kind].Tenant }
 
 // IsSensitive reports whether kind is encrypted at rest.
 func (s Scheme) IsSensitive(kind EntityType) bool { return s[kind].Sensitive }
+
+// Indexes returns the secondary indexes of kind, or nil when it has none or
+// is unregistered.
+func (s Scheme) Indexes(kind EntityType) []IndexSpec { return s[kind].Indexes }
+
+var _ IndexedScheme = Scheme(nil)
