@@ -230,7 +230,8 @@ var (
 
 // Extension fields to descriptorpb.FileOptions.
 var (
-	// retired lists namespaces of deleted entities, which no entity may take.
+	// retired lists namespaces of deleted entities and removed indexes, which
+	// no entity or index may take.
 	//
 	// repeated uint32 retired = 50100;
 	E_Retired = &file_entity_options_proto_extTypes[4]
