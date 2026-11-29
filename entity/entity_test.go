@@ -57,9 +57,12 @@ func TestNewRawIDCopies(t *testing.T) {
 }
 
 func TestNewRandomRawID(t *testing.T) {
-	id := NewRandomRawID()
-	require.Len(t, id, 4)
-	assert.False(t, id.IsNil())
+	for range 1000 {
+		id := NewRandomRawID()
+		require.Len(t, id, 4)
+		require.False(t, id.IsNil())
+		require.NotEqual(t, RawID{0, 0, 0, 0}, id, "never tenant 0")
+	}
 }
 
 func TestEList(t *testing.T) {

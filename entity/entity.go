@@ -94,15 +94,19 @@ func NewRawID(b []byte) RawID {
 	return RawID(raw)
 }
 
-// NewRandomRawID creates a new random raw ID
+// NewRandomRawID creates a new random raw ID of 4 bytes, the size of a
+// protodb tenant, which tests use it as. It is never all zeros: tenant 0 is
+// protodb's space for types without tenants and its own records.
 func NewRandomRawID() RawID {
-	bytes := make([]byte, 4)
-
-	if _, err := io.ReadFull(rand.Reader, bytes); err != nil {
-		bytes = []byte{0, 0, 0, 0}
+	b := make([]byte, 4)
+	for {
+		if _, err := io.ReadFull(rand.Reader, b); err != nil {
+			return RawID{0, 0, 0, 1}
+		}
+		if b[0]|b[1]|b[2]|b[3] != 0 {
+			return RawID(b)
+		}
 	}
-
-	return NewRawID(bytes)
 }
 
 // EntityList is an interface for entity lists

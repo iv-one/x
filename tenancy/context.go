@@ -2,6 +2,7 @@ package tenancy
 
 import (
 	"context"
+	"crypto/sha256"
 	"errors"
 
 	"github.com/iv-one/x/entity"
@@ -58,8 +59,27 @@ func IsTenantPresented(ctx context.Context) bool {
 	return err == nil
 }
 
-// TestContext returns the test's context carrying the given tenant id, the
-// shape every tenant-scoped call under test expects.
+// TestContext returns the test's context carrying a tenant derived from id,
+// such as t.Name(): the first 4 bytes of id's SHA-256, as an [entity.RawID].
+// A protodb tenant is 4 bytes, and protodb refuses one of another length, so
+// the tenant is not id itself. The same id gives the same tenant, and two ids
+// share one only by a hash collision, about 1 in 2^32 for a pair. The tenant
+// is never all zeros, which is protodb's space for types without tenants and
+// its own records: a hash of zeros becomes 0x00000001.
 func TestContext(t interface{ Context() context.Context }, id string) context.Context {
-	return ContextWithTenant(t.Context(), entity.RawID(id))
+	return ContextWithTenant(t.Context(), TestTenant(id))
+}
+
+// TestTenant is the tenant TestContext puts in its context for id.
+func TestTenant(id string) entity.RawID {
+	sum := sha256.Sum256([]byte(id))
+	return nonZeroTenant([4]byte(sum[:4]))
+}
+
+// nonZeroTenant returns b as a tenant, with 0x00000001 in place of zeros.
+func nonZeroTenant(b [4]byte) entity.RawID {
+	if b == [4]byte{} {
+		b[3] = 1
+	}
+	return entity.RawID(b[:])
 }
