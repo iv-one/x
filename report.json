@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "goquality_version": "(devel)",
-  "commit": "9f44feb72ff3845a561dfee79c9b089bfd8135b1",
-  "timestamp": "2026-11-29T16:16:49Z",
+  "commit": "fa9bc423f0ef0431d8e9be259485b77bb0c71af3",
+  "timestamp": "2026-11-29T17:25:28Z",
   "settings": {
     "patterns": [
       "./..."
@@ -36,11 +36,11 @@
       "go_files": 65,
       "test_files": 27,
       "generated_files": 2,
-      "lines": 7016,
-      "code_lines": 2218,
-      "test_code_lines": 2701,
-      "functions": 232,
-      "tests": 127,
+      "lines": 7064,
+      "code_lines": 2233,
+      "test_code_lines": 2720,
+      "functions": 234,
+      "tests": 128,
       "benchmarks": 0,
       "fuzz_tests": 0,
       "examples": 1,
@@ -49,7 +49,7 @@
       "build_dependencies": 7
     },
     "grade": "A+",
-    "score": 99.05140369481495,
+    "score": 99.05684210526313,
     "issues": 2,
     "suppressed": 0,
     "checks": [
@@ -61,7 +61,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 0.000009748
+        "duration_seconds": 0.000004286
       },
       {
         "name": "govet",
@@ -71,7 +71,7 @@
         "summary": "PASS",
         "weight": 0.2,
         "score": 1,
-        "duration_seconds": 6.840153496
+        "duration_seconds": 4.616135239
       },
       {
         "name": "staticcheck",
@@ -81,7 +81,7 @@
         "summary": "PASS",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 6.833798767
+        "duration_seconds": 4.62708633
       },
       {
         "name": "errcheck",
@@ -91,7 +91,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 6.833804537
+        "duration_seconds": 4.607978459
       },
       {
         "name": "ineffassign",
@@ -101,7 +101,7 @@
         "summary": "PASS",
         "weight": 0.05,
         "score": 1,
-        "duration_seconds": 6.833807122
+        "duration_seconds": 4.607978488
       },
       {
         "name": "gofmt",
@@ -111,7 +111,7 @@
         "summary": "100%",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 0.51041491
+        "duration_seconds": 0.19162243
       },
       {
         "name": "complexity",
@@ -143,7 +143,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 0.002600802
+        "duration_seconds": 0.000480167
       },
       {
         "name": "misspell",
@@ -153,7 +153,7 @@
         "summary": "PASS",
         "weight": 0.02,
         "score": 1,
-        "duration_seconds": 0.168275663
+        "duration_seconds": 0.306072964
       },
       {
         "name": "nolint",
@@ -162,7 +162,7 @@
         "status": "info",
         "summary": "PASS",
         "weight": 0,
-        "duration_seconds": 0.001787885
+        "duration_seconds": 0.001156706
       },
       {
         "name": "license",
@@ -172,14 +172,14 @@
         "summary": "LICENSE",
         "weight": 0.03,
         "score": 1,
-        "duration_seconds": 0.00005901
+        "duration_seconds": 0.000054521
       },
       {
         "name": "tests",
         "label": "tests",
         "category": "tests",
         "status": "pass",
-        "summary": "127",
+        "summary": "128",
         "weight": 0.05,
         "score": 1,
         "metrics": [
@@ -199,7 +199,7 @@
             "value": 1
           }
         ],
-        "duration_seconds": 0.010343108
+        "duration_seconds": 0.005061608
       },
       {
         "name": "coverage",
@@ -208,12 +208,12 @@
         "status": "pass",
         "summary": "90.8%",
         "weight": 0.1,
-        "score": 0.9077412513255567,
+        "score": 0.9084210526315789,
         "metrics": [
           {
             "key": "tests_passed",
             "label": "tests passed",
-            "value": 128
+            "value": 129
           },
           {
             "key": "tests_failed",
@@ -221,7 +221,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 13.9727854
+        "duration_seconds": 9.104033046
       },
       {
         "name": "govulncheck",
@@ -248,7 +248,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 10.547160514
+        "duration_seconds": 7.5587079710000005
       },
       {
         "name": "gosec",
@@ -295,14 +295,14 @@
             "line_hash": "3de87475cbba2483"
           }
         ],
-        "duration_seconds": 0.598505289
+        "duration_seconds": 0.385837037
       }
     ],
     "next_steps": [
       {
         "check": "coverage",
         "label": "coverage",
-        "gain": 0.7380699893955409,
+        "gain": 0.7326315789473625,
         "issues": 0,
         "files": 0,
         "hint": "Add tests for uncovered code; go test -coverpkg=./... -coverprofile=c.out ./... \u0026\u0026 go tool cover -func=c.out shows the gaps."
@@ -316,6 +316,6 @@
         "hint": "Fix blockers (HIGH severity, HIGH confidence) first, then MEDIUM findings; LOW findings do not affect the score."
       }
     ],
-    "duration_seconds": 13.972882612
+    "duration_seconds": 9.107391326
   }
 }

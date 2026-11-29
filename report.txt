@@ -1,4 +1,4 @@
-goquality report for iv-one/x@9f44feb72ff3845a561dfee79c9b089bfd8135b1 (2026-11-29)
+goquality report for iv-one/x@fa9bc423f0ef0431d8e9be259485b77bb0c71af3 (2026-11-29)
 
 Go Quality  github.com/iv-one/x
 
@@ -11,9 +11,9 @@ Project
   go files ............................ 65
   test files .......................... 27
   generated files ...................... 2
-  lines of code .................... 2,218
-  lines of test code ............... 2,701
-  functions .......................... 232
+  lines of code .................... 2,233
+  lines of test code ............... 2,720
+  functions .......................... 234
   dependencies ......................... 7
   direct dependencies .................. 5
 
@@ -36,12 +36,12 @@ Maintainability
   license ........................ LICENSE
 
 Tests
-  tests .............................. 127
+  tests .............................. 128
     packages tested ................ 12/12
     test files ........................ 27
     examples ........................... 1
   coverage ......................... 90.8%
-    tests passed ..................... 128
+    tests passed ..................... 129
     tests failed ....................... 0
 
 Security
@@ -58,5 +58,5 @@ Security
 
 Overall
   issues ............................... 2
-  time ............................. 14.0s
+  time .............................. 9.1s
   goquality version .............. (devel)
