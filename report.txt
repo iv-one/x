@@ -1,19 +1,19 @@
-goquality report for iv-one/x@0064c7a2426c0729010aad536e0d84a22d4cd676 (2026-11-23)
+goquality report for iv-one/x@9f44feb72ff3845a561dfee79c9b089bfd8135b1 (2026-11-29)
 
 Go Quality  github.com/iv-one/x
 
 Grade ................................. A+
-Score .............................. 99.2%
+Score .............................. 99.1%
 
 Project
   go version ...................... 1.27.4
   packages ............................ 13
-  go files ............................ 62
-  test files .......................... 25
+  go files ............................ 65
+  test files .......................... 27
   generated files ...................... 2
-  lines of code .................... 2,149
-  lines of test code ............... 2,512
-  functions .......................... 224
+  lines of code .................... 2,218
+  lines of test code ............... 2,701
+  functions .......................... 232
   dependencies ......................... 7
   direct dependencies .................. 5
 
@@ -27,7 +27,7 @@ Correctness
 Maintainability
   gofmt ............................. 100%
   complexity ........................ 100%
-    average complexity ............... 2.4
+    average complexity ............... 2.3
     max complexity .................... 15
     most complex .. errorsx.(HTTPError).Is
     functions > 15 ..................... 0
@@ -36,12 +36,12 @@ Maintainability
   license ........................ LICENSE
 
 Tests
-  tests .............................. 119
+  tests .............................. 127
     packages tested ................ 12/12
-    test files ........................ 25
+    test files ........................ 27
     examples ........................... 1
-  coverage ......................... 90.6%
-    tests passed ..................... 120
+  coverage ......................... 90.8%
+    tests passed ..................... 128
     tests failed ....................... 0
 
 Security
@@ -49,12 +49,14 @@ Security
     affected modules ................... 0
     imported, not called ............... 0
     required, not imported ............. 0
-  security findings .................... 0
-    high ............................... 0
+  security findings .................... 2
+    high ............................... 2
     medium ............................. 0
     low ................................ 0
+      entity/index.go:121:48 [HIGH] integer overflow conversion int32 -> uint32 (confidence: MEDIUM) (G115)
+      entity/index.go:125:15 [HIGH] integer overflow conversion int64 -> uint64 (confidence: MEDIUM) (G115)
 
 Overall
-  issues ............................... 0
-  time .............................. 3.5s
+  issues ............................... 2
+  time ............................. 14.0s
   goquality version .............. (devel)
