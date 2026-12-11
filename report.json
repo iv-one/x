@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "goquality_version": "(devel)",
-  "commit": "fa9bc423f0ef0431d8e9be259485b77bb0c71af3",
-  "timestamp": "2026-11-29T17:25:28Z",
+  "commit": "959f189f6c97d7b5b24233585dd14f19d83cd1c2",
+  "timestamp": "2026-12-11T06:50:52Z",
   "settings": {
     "patterns": [
       "./..."
@@ -48,9 +48,11 @@
       "indirect_dependencies": 2,
       "build_dependencies": 7
     },
-    "grade": "A+",
-    "score": 99.05684210526313,
-    "issues": 2,
+    "grade": "B",
+    "score": 80,
+    "blockers": 3,
+    "uncapped_score": 93.05684210526313,
+    "issues": 5,
     "suppressed": 0,
     "checks": [
       {
@@ -61,7 +63,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 0.000004286
+        "duration_seconds": 0.000002462
       },
       {
         "name": "govet",
@@ -71,7 +73,7 @@
         "summary": "PASS",
         "weight": 0.2,
         "score": 1,
-        "duration_seconds": 4.616135239
+        "duration_seconds": 4.848653252
       },
       {
         "name": "staticcheck",
@@ -81,7 +83,7 @@
         "summary": "PASS",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 4.62708633
+        "duration_seconds": 4.855200928
       },
       {
         "name": "errcheck",
@@ -91,7 +93,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 4.607978459
+        "duration_seconds": 4.855177142
       },
       {
         "name": "ineffassign",
@@ -101,7 +103,7 @@
         "summary": "PASS",
         "weight": 0.05,
         "score": 1,
-        "duration_seconds": 4.607978488
+        "duration_seconds": 4.855171544
       },
       {
         "name": "gofmt",
@@ -111,7 +113,7 @@
         "summary": "100%",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 0.19162243
+        "duration_seconds": 0.099960817
       },
       {
         "name": "complexity",
@@ -143,7 +145,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 0.000480167
+        "duration_seconds": 0.000519846
       },
       {
         "name": "misspell",
@@ -153,7 +155,7 @@
         "summary": "PASS",
         "weight": 0.02,
         "score": 1,
-        "duration_seconds": 0.306072964
+        "duration_seconds": 0.455184847
       },
       {
         "name": "nolint",
@@ -162,7 +164,7 @@
         "status": "info",
         "summary": "PASS",
         "weight": 0,
-        "duration_seconds": 0.001156706
+        "duration_seconds": 0.00077072
       },
       {
         "name": "license",
@@ -172,7 +174,7 @@
         "summary": "LICENSE",
         "weight": 0.03,
         "score": 1,
-        "duration_seconds": 0.000054521
+        "duration_seconds": 0.00005062
       },
       {
         "name": "tests",
@@ -199,7 +201,7 @@
             "value": 1
           }
         ],
-        "duration_seconds": 0.005061608
+        "duration_seconds": 0.006738153
       },
       {
         "name": "coverage",
@@ -221,26 +223,26 @@
             "value": 0
           }
         ],
-        "duration_seconds": 9.104033046
+        "duration_seconds": 9.395333728
       },
       {
         "name": "govulncheck",
         "label": "vulnerabilities",
         "category": "security",
-        "status": "pass",
-        "summary": "0",
+        "status": "warn",
+        "summary": "3",
         "weight": 0.1,
-        "score": 1,
+        "score": 0.25,
         "metrics": [
           {
             "key": "affected_modules",
             "label": "affected modules",
-            "value": 0
+            "value": 1
           },
           {
             "key": "imported_not_called",
             "label": "imported, not called",
-            "value": 0
+            "value": 3
           },
           {
             "key": "required_not_imported",
@@ -248,7 +250,39 @@
             "value": 0
           }
         ],
-        "duration_seconds": 7.5587079710000005
+        "findings": [
+          {
+            "file": "errorsx/http_error.go",
+            "line": 197,
+            "column": 24,
+            "rule": "GO-2026-7052",
+            "message": "GO-2026-7052: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil (stdlib@v1.27.4, fixed in v1.27.5)",
+            "fix": "build with Go 1.27.5 or later",
+            "blocker": true,
+            "line_hash": "e70fd595980ece13"
+          },
+          {
+            "file": "imagefetch/fetch.go",
+            "line": 216,
+            "column": 23,
+            "rule": "GO-2026-7049",
+            "message": "GO-2026-7049: HTTPS proxy HTTP/2 connection pooled under target authority in net/http (stdlib@v1.27.4, fixed in v1.27.5)",
+            "fix": "build with Go 1.27.5 or later",
+            "blocker": true,
+            "line_hash": "6e06e8a9c7d4cde6"
+          },
+          {
+            "file": "imagefetch/fetch.go",
+            "line": 216,
+            "column": 23,
+            "rule": "GO-2026-7051",
+            "message": "GO-2026-7051: Excessive CPU consumption in IDNA processing in net/http (stdlib@v1.27.4, fixed in v1.27.5)",
+            "fix": "build with Go 1.27.5 or later",
+            "blocker": true,
+            "line_hash": "6e06e8a9c7d4cde6"
+          }
+        ],
+        "duration_seconds": 9.376457696
       },
       {
         "name": "gosec",
@@ -295,10 +329,19 @@
             "line_hash": "3de87475cbba2483"
           }
         ],
-        "duration_seconds": 0.385837037
+        "duration_seconds": 0.814761538
       }
     ],
     "next_steps": [
+      {
+        "check": "govulncheck",
+        "label": "vulnerabilities",
+        "gain": 19.05684210526313,
+        "issues": 3,
+        "files": 2,
+        "blockers": 3,
+        "hint": "Upgrade the affected modules, or the Go toolchain for stdlib, to the fixed versions. Called vulnerabilities are blockers."
+      },
       {
         "check": "coverage",
         "label": "coverage",
@@ -316,6 +359,6 @@
         "hint": "Fix blockers (HIGH severity, HIGH confidence) first, then MEDIUM findings; LOW findings do not affect the score."
       }
     ],
-    "duration_seconds": 9.107391326
+    "duration_seconds": 9.395426387
   }
 }

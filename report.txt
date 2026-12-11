@@ -1,9 +1,10 @@
-goquality report for iv-one/x@fa9bc423f0ef0431d8e9be259485b77bb0c71af3 (2026-11-29)
+goquality report for iv-one/x@959f189f6c97d7b5b24233585dd14f19d83cd1c2 (2026-12-11)
 
 Go Quality  github.com/iv-one/x
 
-Grade ................................. A+
-Score .............................. 99.1%
+Grade .................................. B
+Score .............................. 80.0%
+  capped at 80% by 3 blockers (93.1% without them)
 
 Project
   go version ...................... 1.27.4
@@ -45,10 +46,13 @@ Tests
     tests failed ....................... 0
 
 Security
-  vulnerabilities ...................... 0
-    affected modules ................... 0
-    imported, not called ............... 0
+  vulnerabilities ...................... 3
+    affected modules ................... 1
+    imported, not called ............... 3
     required, not imported ............. 0
+      errorsx/http_error.go:197:24 [blocker] GO-2026-7052: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil (stdlib@v1.27.4, fixed in v1.27.5) → build with Go 1.27.5 or later
+      imagefetch/fetch.go:216:23 [blocker] GO-2026-7049: HTTPS proxy HTTP/2 connection pooled under target authority in net/http (stdlib@v1.27.4, fixed in v1.27.5) → build with Go 1.27.5 or later
+      imagefetch/fetch.go:216:23 [blocker] GO-2026-7051: Excessive CPU consumption in IDNA processing in net/http (stdlib@v1.27.4, fixed in v1.27.5) → build with Go 1.27.5 or later
   security findings .................... 2
     high ............................... 2
     medium ............................. 0
@@ -57,6 +61,6 @@ Security
       entity/index.go:125:15 [HIGH] integer overflow conversion int64 -> uint64 (confidence: MEDIUM) (G115)
 
 Overall
-  issues ............................... 2
-  time .............................. 9.1s
+  issues ............................... 5
+  time .............................. 9.4s
   goquality version .............. (devel)
