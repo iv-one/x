@@ -9,7 +9,7 @@ require (
 	// before it (CVE-2026-46601), which is the header pre-check imagex relies on.
 	// A dependency to watch: recurring panic class (GO-2026-4815).
 	golang.org/x/image v0.48.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	google.golang.org/protobuf v1.36.12
 )
 
