@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "goquality_version": "(devel)",
-  "commit": "90d92b6728ae004f905d7ac6388438fb5096b297",
-  "timestamp": "2026-12-17T05:17:40Z",
+  "commit": "e868916e0697376ca0d848be438c0c686240622c",
+  "timestamp": "2026-12-17T21:02:47Z",
   "settings": {
     "patterns": [
       "./..."
@@ -63,7 +63,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 0.00000143
+        "duration_seconds": 0.000002353
       },
       {
         "name": "govet",
@@ -73,7 +73,7 @@
         "summary": "PASS",
         "weight": 0.2,
         "score": 1,
-        "duration_seconds": 3.8409481210000003
+        "duration_seconds": 5.723467785
       },
       {
         "name": "staticcheck",
@@ -83,7 +83,7 @@
         "summary": "PASS",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 3.835121607
+        "duration_seconds": 5.734636358
       },
       {
         "name": "errcheck",
@@ -93,7 +93,7 @@
         "summary": "PASS",
         "weight": 0.1,
         "score": 1,
-        "duration_seconds": 3.835127173
+        "duration_seconds": 5.723482657
       },
       {
         "name": "ineffassign",
@@ -103,7 +103,7 @@
         "summary": "PASS",
         "weight": 0.05,
         "score": 1,
-        "duration_seconds": 3.835132888
+        "duration_seconds": 5.72348483
       },
       {
         "name": "gofmt",
@@ -113,7 +113,7 @@
         "summary": "100%",
         "weight": 0.15,
         "score": 1,
-        "duration_seconds": 0.1796636
+        "duration_seconds": 0.376954472
       },
       {
         "name": "complexity",
@@ -145,7 +145,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 0.000520157
+        "duration_seconds": 0.00042869
       },
       {
         "name": "misspell",
@@ -155,7 +155,7 @@
         "summary": "PASS",
         "weight": 0.02,
         "score": 1,
-        "duration_seconds": 0.30958037
+        "duration_seconds": 0.159514455
       },
       {
         "name": "nolint",
@@ -164,7 +164,7 @@
         "status": "info",
         "summary": "PASS",
         "weight": 0,
-        "duration_seconds": 0.001284241
+        "duration_seconds": 0.143095635
       },
       {
         "name": "license",
@@ -174,7 +174,7 @@
         "summary": "LICENSE",
         "weight": 0.03,
         "score": 1,
-        "duration_seconds": 0.000037487
+        "duration_seconds": 0.141917207
       },
       {
         "name": "tests",
@@ -201,7 +201,7 @@
             "value": 1
           }
         ],
-        "duration_seconds": 0.007525032
+        "duration_seconds": 0.004395576
       },
       {
         "name": "coverage",
@@ -223,7 +223,7 @@
             "value": 0
           }
         ],
-        "duration_seconds": 9.165532549
+        "duration_seconds": 9.615003316
       },
       {
         "name": "govulncheck",
@@ -252,6 +252,16 @@
         ],
         "findings": [
           {
+            "file": "errorsx/http_error.go",
+            "line": 197,
+            "column": 24,
+            "rule": "GO-2026-7052",
+            "message": "GO-2026-7052: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil (stdlib@v1.27.4, fixed in v1.27.5)",
+            "fix": "build with Go 1.27.5 or later",
+            "blocker": true,
+            "line_hash": "e70fd595980ece13"
+          },
+          {
             "file": "imagefetch/fetch.go",
             "line": 216,
             "column": 23,
@@ -270,19 +280,9 @@
             "fix": "build with Go 1.27.5 or later",
             "blocker": true,
             "line_hash": "6e06e8a9c7d4cde6"
-          },
-          {
-            "file": "imagefetch/fetch.go",
-            "line": 216,
-            "column": 23,
-            "rule": "GO-2026-7052",
-            "message": "GO-2026-7052: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil (stdlib@v1.27.4, fixed in v1.27.5)",
-            "fix": "build with Go 1.27.5 or later",
-            "blocker": true,
-            "line_hash": "6e06e8a9c7d4cde6"
           }
         ],
-        "duration_seconds": 8.795732608
+        "duration_seconds": 9.631380978
       },
       {
         "name": "gosec",
@@ -329,7 +329,7 @@
             "line_hash": "3de87475cbba2483"
           }
         ],
-        "duration_seconds": 0.372568622
+        "duration_seconds": 0.636954625
       }
     ],
     "next_steps": [
@@ -338,7 +338,7 @@
         "label": "vulnerabilities",
         "gain": 19.05684210526313,
         "issues": 3,
-        "files": 1,
+        "files": 2,
         "blockers": 3,
         "hint": "Upgrade the affected modules, or the Go toolchain for stdlib, to the fixed versions. Called vulnerabilities are blockers."
       },
@@ -359,6 +359,6 @@
         "hint": "Fix blockers (HIGH severity, HIGH confidence) first, then MEDIUM findings; LOW findings do not affect the score."
       }
     ],
-    "duration_seconds": 9.165578401
+    "duration_seconds": 9.653673293
   }
 }
